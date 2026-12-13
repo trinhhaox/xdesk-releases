@@ -3,23 +3,28 @@
     <channel>
         <title>Xdesk</title>
         <item>
-            <title>0.2.2-beta</title>
-            <pubDate>Mon, 23 Nov 2026 11:56:30 +0700</pubDate>
+            <title>0.2.3-beta</title>
+            <pubDate>Mon, 14 Dec 2026 02:54:18 +0700</pubDate>
             <link>https://github.com/trinhhaox/xdesk-releases</link>
-            <sparkle:version>70</sparkle:version>
-            <sparkle:shortVersionString>0.2.2-beta</sparkle:shortVersionString>
+            <sparkle:version>72</sparkle:version>
+            <sparkle:shortVersionString>0.2.3-beta</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## Xdesk 0.2.2-beta (chỉ Mac)
+            <description sparkle:format="markdown"><![CDATA[## Xdesk 0.2.3-beta
 
-Sửa chế độ **Vừa với điện thoại** cho các app không thu nhỏ được.
+Tối ưu sâu hiệu năng phát hình, âm thanh, độ ổn định và bảo mật cho cả Mac và Android.
 
-- Cửa sổ rộng hơn màn hình điện thoại (Xphone, IDE, hộp thoại chọn tệp…) giờ được neo vào góc trên-trái thay vì căn giữa, nên thanh tiêu đề, nút đóng và mép trái luôn nhìn thấy. Phần còn lại xem bằng **Chỉnh cửa sổ** hoặc xoay ngang điện thoại.
-- Cửa sổ tự đổi khung sau khi đã được co (lệch ra ngoài màn hình) giờ được kéo lại vào trong ở lần quét kế tiếp.
-- Cửa sổ đã chỉnh tay bằng **Chỉnh cửa sổ** vẫn không bị đụng tới.
+### Mac & Apple (XdeskKit)
+- **Giảm độ trễ & giật giao diện**: tách toàn bộ luồng giải mã/hiển thị video (60–120 fps) và âm thanh (~94 Hz) của Viewer khỏi luồng giao diện chính (`@MainActor`).
+- **Âm thanh mượt hơn**: thay jitter buffer bằng ring buffer tròn không cấp phát bộ nhớ trên luồng CoreAudio thời gian thực, loại bỏ priority inversion.
+- **Ổn định phát hình**: thêm giới hạn đỉnh bitrate (`DataRateLimits`) chống vỡ gói khi chuyển cảnh/keyframe, gửi UDP theo lô, giới hạn tốc độ gửi lại NACK, tuần tự hoá PTS vào VideoToolbox, xử lý lỗi `pumpFrames` tránh đứng hình và sửa lỗi rò rỉ tài nguyên ở MCP/Agent.
+- **Bảo mật**: siết Keychain DataProtection ở bản phát hành, dùng `memset_s` xoá mật khẩu mở khoá khỏi RAM, giới hạn số tệp nhận đồng thời và chuẩn hoá tên tệp an toàn.
 
-App iOS và Android không đổi (vẫn 0.2.1-beta).
+### Android
+- **Tối ưu CPU & pin rõ rệt**: loại bỏ ngoại lệ JCA trên từng gói UDP khi giải mã ChaCha20-Poly1305, bỏ khoảng chờ thừa 10 ms/gói ở bộ giải mã AAC-ELD, tái sử dụng bộ đệm âm thanh/khung TCP không tạo rác GC, và tắt `MulticastLock` khi đang xem màn hình.
+- **Mượt & ổn định hơn**: chống crash `MediaCodec` khi xoay/đổi bề mặt, tự động chuyển bộ giải mã dự phòng nếu phần cứng từ chối cấu hình, tách truyền tệp khỏi luồng điều khiển/input, bỏ các thao tác đĩa/mạng chặn luồng UI và cô lập thanh trạng thái khỏi `StreamScreen` để hết rớt cú chạm.
+- **Bảo mật**: thêm chữ ký toàn vẹn HMAC-SHA256 và phát hiện trùng dấu vân tay cho danh sách host đã ghép, bổ sung cấu hình mạng chặn cleartext HTTP và chỉ tin cậy chứng chỉ hệ thống.
 ]]></description>
-            <enclosure url="https://github.com/trinhhaox/xdesk-releases/releases/download/v0.2.2-beta/Xdesk-0.2.2-beta.dmg" length="5208099" type="application/octet-stream" sparkle:edSignature="pS3R0tKjIQP5TObFkDNthYLbsp2L7QqXHSSGHmiXLDZT3+iBynoTdDoAKxPCMlDT85wTinZ3T1luM2M6/04NCw=="/>
+            <enclosure url="https://github.com/trinhhaox/xdesk-releases/releases/download/v0.2.3-beta/Xdesk-0.2.3-beta.dmg" length="5236676" type="application/octet-stream" sparkle:edSignature="bKBHzr1Md72dPdyrQrRWLWsGrNRKK2Zcrevy8UhzM20SacKTdbr9mjcRrFrqfPk7J0yKoKh+QJprDR+8Cc6UBQ=="/>
         </item>
     </channel>
 </rss>
