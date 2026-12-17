@@ -3,28 +3,28 @@
     <channel>
         <title>Xdesk</title>
         <item>
-            <title>0.2.3-beta</title>
-            <pubDate>Mon, 14 Dec 2026 02:54:18 +0700</pubDate>
+            <title>0.2.4-beta</title>
+            <pubDate>Fri, 18 Dec 2026 00:30:23 +0700</pubDate>
             <link>https://github.com/trinhhaox/xdesk-releases</link>
-            <sparkle:version>72</sparkle:version>
-            <sparkle:shortVersionString>0.2.3-beta</sparkle:shortVersionString>
+            <sparkle:version>73</sparkle:version>
+            <sparkle:shortVersionString>0.2.4-beta</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## Xdesk 0.2.3-beta
+            <description sparkle:format="markdown"><![CDATA[## Xdesk 0.2.4-beta
 
-Tối ưu sâu hiệu năng phát hình, âm thanh, độ ổn định và bảo mật cho cả Mac và Android.
+Tối ưu mạnh tốc độ, độ nét hình ảnh và trải nghiệm điều khiển máy Mac từ điện thoại (iOS & Android).
 
-### Mac & Apple (XdeskKit)
-- **Giảm độ trễ & giật giao diện**: tách toàn bộ luồng giải mã/hiển thị video (60–120 fps) và âm thanh (~94 Hz) của Viewer khỏi luồng giao diện chính (`@MainActor`).
-- **Âm thanh mượt hơn**: thay jitter buffer bằng ring buffer tròn không cấp phát bộ nhớ trên luồng CoreAudio thời gian thực, loại bỏ priority inversion.
-- **Ổn định phát hình**: thêm giới hạn đỉnh bitrate (`DataRateLimits`) chống vỡ gói khi chuyển cảnh/keyframe, gửi UDP theo lô, giới hạn tốc độ gửi lại NACK, tuần tự hoá PTS vào VideoToolbox, xử lý lỗi `pumpFrames` tránh đứng hình và sửa lỗi rò rỉ tài nguyên ở MCP/Agent.
-- **Bảo mật**: siết Keychain DataProtection ở bản phát hành, dùng `memset_s` xoá mật khẩu mở khoá khỏi RAM, giới hạn số tệp nhận đồng thời và chuẩn hoá tên tệp an toàn.
+### Tốc độ & chất lượng hình ảnh
+- **Hình ảnh sắc nét, chuẩn màu Rec.709 / sRGB**: bật `captureResolution = .best` (HiDPI) trên ScreenCaptureKit, gắn đầy đủ VUI Rec.709 cho VideoToolbox, tăng headroom keyframe (`2.0×/1s`) và chuyển Mac Viewer sang HEVC mặc định.
+- **Bitrate thông minh & hồi phục nhanh**: tự động chọn bitrate khởi đầu theo độ phân giải, FPS và codec (tối đa 50 Mbps trên LAN, 60 Mbps qua USB), tăng tốc độ hồi phục độ nét sau rớt gói nhẹ (`+12%` mỗi `1.5s`).
+- **Giảm độ trễ đầu-cuối**: giảm đệm khung chờ trên Mac Host (`maxBufferedFrames = 2`) và Android (`MAX_PENDING = 4`), loại bỏ cấp phát/sao chép thừa ở hot-path Annex B / Reassembler, nối RTT thực tế để `NackTracker` và `FrameOrderGate` phản ứng nhanh trên LAN (~8 ms) và ổn định trên mạng xa; tăng `SO_RCVBUF` lên `2 MB` trên Android.
 
-### Android
-- **Tối ưu CPU & pin rõ rệt**: loại bỏ ngoại lệ JCA trên từng gói UDP khi giải mã ChaCha20-Poly1305, bỏ khoảng chờ thừa 10 ms/gói ở bộ giải mã AAC-ELD, tái sử dụng bộ đệm âm thanh/khung TCP không tạo rác GC, và tắt `MulticastLock` khi đang xem màn hình.
-- **Mượt & ổn định hơn**: chống crash `MediaCodec` khi xoay/đổi bề mặt, tự động chuyển bộ giải mã dự phòng nếu phần cứng từ chối cấu hình, tách truyền tệp khỏi luồng điều khiển/input, bỏ các thao tác đĩa/mạng chặn luồng UI và cô lập thanh trạng thái khỏi `StreamScreen` để hết rớt cú chạm.
-- **Bảo mật**: thêm chữ ký toàn vẹn HMAC-SHA256 và phát hiện trùng dấu vân tay cho danh sách host đã ghép, bổ sung cấu hình mạng chặn cleartext HTTP và chỉ tin cậy chứng chỉ hệ thống.
+### Trải nghiệm điều khiển trên điện thoại (iOS & Android)
+- **Không ngắt kết nối khi chạy nền hoặc có cuộc gọi đến**: giữ phiên ở trạng thái tạm dừng khi ứng dụng vào nền hoặc bị cuộc gọi làm gián đoạn và tự động nối lại ngay khi quay về ứng dụng.
+- **Tự xoay màn hình vừa khung khi xoay điện thoại**: bắt chính xác kích thước vùng video từ `layoutSubviews`, đồng bộ cấu hình sau khi kết nối/quay lại từ nền, tăng timeout hot-reconfigure lên 10 giây và xin keyframe ngay lập tức sau khi đổi hướng.
+- **Tự ẩn con trỏ chuột khi ở chế độ Chạm trực tiếp**: cập nhật nóng `SCStream` trên Mac mà không làm chớp màn hình, đồng thời hiện lại ngay khi chuyển sang chế độ Con trỏ (Trackpad).
+- **Kéo điều chỉnh khung & cửa sổ thủ công mượt mà**: nâng cấp `CGEventInjector` với `mouseEventNumber`, `mouseEventDeltaX/Y` và `mouseEventPressure` chuẩn macOS, giảm thời gian nhấn giữ xuống `350 ms` kèm vòng tròn xanh chỉ báo bám kéo, cho phép kéo cửa sổ quá khổ và không bị `WindowFitter` giật ngược sau khi tự chỉnh.
 ]]></description>
-            <enclosure url="https://github.com/trinhhaox/xdesk-releases/releases/download/v0.2.3-beta/Xdesk-0.2.3-beta.dmg" length="5236676" type="application/octet-stream" sparkle:edSignature="bKBHzr1Md72dPdyrQrRWLWsGrNRKK2Zcrevy8UhzM20SacKTdbr9mjcRrFrqfPk7J0yKoKh+QJprDR+8Cc6UBQ=="/>
+            <enclosure url="https://github.com/trinhhaox/xdesk-releases/releases/download/v0.2.4-beta/Xdesk-0.2.4-beta.dmg" length="5251611" type="application/octet-stream" sparkle:edSignature="EOGvdLWiMa2VRqQ/3/Rv4q+cU+Asuxm/D5DsDj2UPzb0trAbwgk/AqW4CHciSM8WD6saQnKGEF2ks7gywZNBAw=="/>
         </item>
     </channel>
 </rss>
